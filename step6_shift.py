@@ -1,0 +1,10 @@
+from src.v2 import generate_episode, load_config
+cfg = load_config()
+ep = generate_episode(cfg, "methane_leak", seed=7)
+print("scenario:", ep.info["scenario"], "| onset minute:", ep.info["onset_minute"])
+print("tables:", ep.clean.shape, ep.noisy.shape, ep.faults.shape, ep.labels.shape)
+print(ep.clean[["CH4", "CO", "O2"]].iloc[225:230].round(3).to_string())
+print(ep.noisy[["CH4", "CO", "O2"]].iloc[225:230].to_string())
+print(ep.faults[["CH4", "CO", "O2"]].iloc[225:230].to_string())
+print(ep.labels.columns.tolist())
+print("hazard minutes:", int(ep.labels["hazard"].sum()), "| first:", int(ep.labels["hazard"].values.argmax()))

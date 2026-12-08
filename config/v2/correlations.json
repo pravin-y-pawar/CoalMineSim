@@ -1,0 +1,14 @@
+{
+    "_comment": "PM2.5 coefficients doubled when its range went from 500 to 1000 ug/m3 (SPS30), keeping the same effect. v2 cross-sensor rules, applied in order to the clean signal after scenario effects. Linear rules move the target in proportion to how far the source is above its baseline mean (both normalised by sensor range). o2_dilution lowers O2 as other gases displace air (O2 is ~20.9% of air).",
+
+    "pairwise": [
+        {"source": "PM10",  "target": "PM2.5", "mode": "ratio", "ratio": 0.6, "blend": 0.6},
+        {"source": "PM2.5", "target": "CO",  "coeff": 0.30},
+        {"source": "PM2.5", "target": "SO2", "coeff": 0.20},
+        {"source": "PM2.5", "target": "NO2", "coeff": 0.20},
+        {"source": "NO",    "target": "NO2", "coeff": 0.30}
+    ],
+    "humidity_effect":    {"threshold": 75.0, "strength": 0.05, "targets": ["PM2.5", "PM10"]},
+    "temperature_effect": {"baseline": 26.0, "strength": -0.05, "targets": ["PM2.5", "PM10"]},
+    "o2_dilution":        {"enabled": true, "sources": {"CH4": 0.209, "CO2": 0.0000209}}
+}

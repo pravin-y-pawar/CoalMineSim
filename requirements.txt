@@ -1,0 +1,7 @@
+# Tested on Python 3.13 with both the minimum and the latest versions below.
+numpy>=2.1
+pandas>=2.2
+matplotlib>=3.9
+seaborn>=0.13        # v1 plots only
+openpyxl>=3.1        # reading the Mendeley .xlsx (realism_multiday.py convert)
+pytest>=7.0          # tests

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Generated data and results (regenerate with the scripts; reference results are kept)
+data/
+results/*
+!results/reference_week2/
+!results/reference_week3/
+
+# C build outputs
+/native_check
+edge_device/native/*.so
+edge_device/firmware/.pio/
+
+# OS
+.DS_Store
+Thumbs.db

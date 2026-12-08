@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use CoalMineSim or its benchmark, please cite it as below."
+type: software
+title: "CoalMineSim: a ground-truth simulator of faulty gas and dust sensors in underground coal mines"
+version: "2.5.0"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/pravin-y-pawar/CoalMineSim"
+keywords:
+  - sensor faults
+  - synthetic data
+  - benchmark
+  - coal mining
+  - data quality
+  - simulation
+authors:
+  - family-names: "Pawar"
+    given-names: "Pravin Yashwant"
+    email: "pravin.pawar@pilani.bits-pilani.ac.in"
+    affiliation: "Birla Institute of Technology and Science, Pilani, Pilani Campus, India"
+  - family-names: "Narang"
+    given-names: "Nishit"
+    email: "nishit.narang@pilani.bits-pilani.ac.in"
+    affiliation: "Birla Institute of Technology and Science, Pilani, Pilani Campus, India"
+  - family-names: "Anupama"
+    given-names: "K R"
+    email: "anupkr@goa.bits-pilani.ac.in"
+    affiliation: "Birla Institute of Technology and Science, Pilani, K K Birla Goa Campus, India"

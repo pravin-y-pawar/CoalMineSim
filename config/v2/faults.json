@@ -1,0 +1,113 @@
+{
+    "_comment": "v2 sensor error model. Always-on, unlabelled: 'measurement' (noise, resolution), 'calibration' (accuracy spec: +/- offset and +/- gain fraction, drawn once per sensor per episode), 'ageing' (zero drift per day and sensitivity loss per year, times days since last calibration). Labelled fault events: 'faults'. Fault magnitudes ending in _frac are fractions of the alarm margin |limit - baseline mean|. Per-sensor blocks override 'defaults'. 'src' fields cite datasheets (see docs/sources.md); 'ASSUMED' marks values with no datasheet figure.",
+
+    "defaults": {
+        "faults": {
+            "_src": "Fault frequencies and sizes are benchmark assumptions (no published per-sensor rates for mines), deliberately varied with --fault-scale / --only-fault.",
+            "drift":   {"enabled": true, "kind": "offset", "probability_per_hour": 0.02, "duration_minutes": [60, 360], "rate_frac_per_hour": [0.05, 0.25]},
+            "spike":   {"enabled": true, "probability": 0.002, "magnitude_frac": [0.5, 2.0], "toward_hazard_prob": 0.7},
+            "stuck":   {"enabled": true, "probability_per_hour": 0.01, "duration_minutes": [10, 120]},
+            "missing": {"enabled": true, "probability": 0.003, "mechanism": "MCAR", "auxiliary_feature": null, "strength": 2.0, "burst_minutes": [1, 5]},
+            "invalid": {"enabled": true, "probability": 0.001, "tokens": ["ERR", "-999", "OVF"]}
+        }
+    },
+
+    "sensors": {
+        "CH4": {
+            "_src": "Winsen ZC01 catalytic mine methane module: alarm error <=0.1% CH4 (0.5-1.0%), zero drift <=0.1% CH4/week, t90 <=20 s. Noise not specified (ASSUMED 0.02).",
+            "measurement": {"noise_std": 0.02, "resolution": 0.01},
+            "calibration": {"offset": 0.1, "gain": 0.0},
+            "ageing": {"zero_drift_per_day": 0.0143},
+            "faults": {"drift": {"kind": "gain", "sensitivity_loss_per_hour": [0.02, 0.15],
+                                 "_src": "Catalytic sensors lose sensitivity when poisoned (silicones, lead) or inhibited (H2S): Honeywell Tech. Note 144. Loss rate ASSUMED."}}
+        },
+        "CO": {
+            "_src": "Alphasense CO-AF: RMS noise <0.5 ppm, zero -5..+4 ppm in zero air, sensitivity drift <8% (period not stated; treated as per year), t90 <25 s. Post-calibration offset/gain error ASSUMED (datasheet zero-air current applies before zeroing; +/-5% gain ~ calibration-gas tolerance).",
+            "measurement": {"noise_std": 0.5, "resolution": 1.0},
+            "calibration": {"offset": 1.0, "gain": 0.05},
+            "ageing": {"span_drift_per_year": 0.08},
+            "faults": {"missing": {"probability": 0.006, "mechanism": "MAR", "auxiliary_feature": "Temperature"}}
+        },
+        "CO2": {
+            "_src": "Senseair S8: accuracy +/-40 ppm +/-3% of reading, range 400-10000 ppm, t90 <=30 s. Noise not specified (ASSUMED 10 ppm); long-term drift not quantified (none applied).",
+            "measurement": {"noise_std": 10.0, "resolution": 1.0},
+            "calibration": {"offset": 40.0, "gain": 0.03},
+            "faults": {"missing": {"mechanism": "MNAR"}}
+        },
+        "O2": {
+            "_src": "Alphasense 2-year oxygen sensor: output drift <1% over 3 months (~4%/year of signal), t90 <15 s. Noise not specified (ASSUMED 0.03% O2). Post-calibration offset/gain error ASSUMED (datasheet zero-air current applies before zeroing; +/-5% gain ~ calibration-gas tolerance).",
+            "measurement": {"noise_std": 0.03, "resolution": 0.1},
+            "calibration": {"offset": 0.1, "gain": 0.0},
+            "ageing": {"span_drift_per_year": 0.04}
+        },
+        "H2S": {
+            "_src": "Alphasense H2S-A4: zero drift <0.1 ppm/year, sensitivity drift <20%/year, noise 5 ppb (2 sd), t90 <45 s. Post-calibration offset/gain error ASSUMED (datasheet zero-air current applies before zeroing; +/-5% gain ~ calibration-gas tolerance).",
+            "measurement": {"noise_std": 0.05, "resolution": 0.1},
+            "calibration": {"offset": 0.1, "gain": 0.05},
+            "ageing": {"zero_drift_per_day": 0.00027, "span_drift_per_year": 0.20}
+        },
+        "SO2": {
+            "_src": "Alphasense SO2-D4: RMS noise <0.2 ppm, zero <+/-0.2 ppm, zero drift <0.2 ppm/year, sensitivity drift <6%/year, t90 <12 s. Post-calibration offset/gain error ASSUMED (datasheet zero-air current applies before zeroing; +/-5% gain ~ calibration-gas tolerance).",
+            "measurement": {"noise_std": 0.2, "resolution": 0.1},
+            "calibration": {"offset": 0.2, "gain": 0.05},
+            "ageing": {"zero_drift_per_day": 0.00055, "span_drift_per_year": 0.06},
+            "faults": {"missing": {"mechanism": "MAR", "auxiliary_feature": "Humidity"}}
+        },
+        "NH3": {
+            "_src": "Alphasense NH3-AF: zero <+/-10 ppm in zero air, zero drift <2 ppm/year, sensitivity drift <3%/year, t90 <150 s. Noise not specified (ASSUMED 0.5 ppm). Post-calibration offset/gain error ASSUMED (datasheet zero-air current applies before zeroing; +/-5% gain ~ calibration-gas tolerance).",
+            "measurement": {"noise_std": 0.5, "resolution": 0.5},
+            "calibration": {"offset": 1.0, "gain": 0.05},
+            "ageing": {"zero_drift_per_day": 0.0055, "span_drift_per_year": 0.03},
+            "faults": {"missing": {"mechanism": "MNAR"}}
+        },
+        "NO": {
+            "_src": "Alphasense NO-B1: RMS noise <0.15 ppm, zero 0..+3 ppm in zero air, t90 <20 s; drift not determined (none applied). Post-calibration offset/gain error ASSUMED (datasheet zero-air current applies before zeroing; +/-5% gain ~ calibration-gas tolerance).",
+            "measurement": {"noise_std": 0.15, "resolution": 0.1},
+            "calibration": {"offset": 0.5, "gain": 0.05}
+        },
+        "NO2": {
+            "_src": "Alphasense NO2-B1: RMS noise <0.02 ppm, zero <+/-0.2 ppm, zero drift <0.1 ppm/year, sensitivity drift <2%/month, t90 <60 s. Post-calibration offset/gain error ASSUMED (datasheet zero-air current applies before zeroing; +/-5% gain ~ calibration-gas tolerance).",
+            "measurement": {"noise_std": 0.02, "resolution": 0.05},
+            "calibration": {"offset": 0.2, "gain": 0.05},
+            "ageing": {"zero_drift_per_day": 0.00027, "span_drift_per_year": 0.24},
+            "faults": {"missing": {"probability": 0.005, "mechanism": "MAR", "auxiliary_feature": "Temperature"}}
+        },
+        "PM2.5": {
+            "_src": "Sensirion SPS30: PM2.5 precision +/-10 ug/m3 (0-100) / +/-10% (100-1000), long-term drift +/-1.25 ug/m3/year. Noise not specified (ASSUMED 2 ug/m3).",
+            "measurement": {"noise_std": 2.0, "resolution": 1.0},
+            "calibration": {"offset": 10.0, "gain": 0.10},
+            "ageing": {"zero_drift_per_day": 0.0034},
+            "faults": {"spike": {"probability": 0.006}, "missing": {"probability": 0.006, "mechanism": "MNAR"}}
+        },
+        "PM10": {
+            "_src": "Sensirion SPS30: PM10 precision +/-25 ug/m3 (0-100) / +/-25% (100-1000), long-term drift +/-1.25 ug/m3/year. Noise not specified (ASSUMED 4 ug/m3).",
+            "measurement": {"noise_std": 4.0, "resolution": 1.0},
+            "calibration": {"offset": 25.0, "gain": 0.25},
+            "ageing": {"zero_drift_per_day": 0.0034},
+            "faults": {"spike": {"probability": 0.006}, "missing": {"probability": 0.006}}
+        },
+        "Temperature": {
+            "_src": "Sensirion SHT31: accuracy typ. +/-0.3 degC, repeatability 0.05 degC, long-term drift <0.03 degC/year.",
+            "measurement": {"noise_std": 0.05, "resolution": 0.1},
+            "calibration": {"offset": 0.3, "gain": 0.0},
+            "ageing": {"zero_drift_per_day": 0.00008},
+            "faults": {"spike": {"magnitude_frac": [0.1, 0.4]}, "drift": {"rate_frac_per_hour": [0.01, 0.05]}, "missing": {"mechanism": "MAR", "auxiliary_feature": "Humidity"}}
+        },
+        "Humidity": {
+            "_src": "Sensirion SHT31: accuracy typ. +/-2 %RH, repeatability 0.2 %RH, long-term drift <0.25 %RH/year.",
+            "measurement": {"noise_std": 0.2, "resolution": 0.1},
+            "calibration": {"offset": 2.0, "gain": 0.0},
+            "ageing": {"zero_drift_per_day": 0.0007},
+            "faults": {"spike": {"magnitude_frac": [0.1, 0.4]}, "drift": {"rate_frac_per_hour": [0.01, 0.05]}, "missing": {"mechanism": "MNAR"}}
+        }
+    },
+
+    "global": {
+        "calibration_interval_days": 31,
+        "samples_per_reading": 60,
+        "_th_faults_src": "Temperature/humidity spikes and drift scaled down (0.1-0.4 and 0.01-0.05 of margin): the 7-day real record shows these sensors are very smooth (lag-1 autocorrelation >= 0.98).",
+        "_samples_src": "Each 1-min reading is the mean of 60 one-second samples, as in the Mendeley underground-mine methane data (1 Hz). Datasheet noise is per sample, so per-minute noise = noise_std / sqrt(60).",
+        "_calibration_src": "Episode starts 0-31 days after the last calibration; 31 days follows the US mine rule for methane monitors (30 CFR 75.342). ASSUMED for all sensors.",
+        "gateway_freeze": {"enabled": false, "probability_per_hour": 0.005, "duration_minutes": [2, 10]}
+    }
+}

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coalminesim"
+version = "2.5.0"
+description = "CoalMineSim: a ground-truth simulator of faulty gas and dust sensors in underground coal mines"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Pravin Yashwant Pawar", email = "pravin.pawar@pilani.bits-pilani.ac.in"},
+  {name = "Nishit Narang", email = "nishit.narang@pilani.bits-pilani.ac.in"},
+  {name = "K R Anupama", email = "anupkr@goa.bits-pilani.ac.in"},
+]
+keywords = ["sensor faults", "synthetic data", "benchmark", "coal mining", "data quality", "simulation", "IoT"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "numpy>=2.1",
+  "pandas>=2.2",
+  "matplotlib>=3.9",
+  "seaborn>=0.13",
+  "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,52 @@
+{
+    "_comment": "v2 scenarios. Every episode is 'normal' until the onset minute, then the scenario takes effect. A value written as [low, high] is drawn at random once per episode, so no two leaks or fires look exactly alike. Rates are in sensor units.",
+
+    "normal": {
+        "diurnal": {"period_minutes": 1440, "temperature_amplitude": 0.15, "humidity_amplitude": 1.5, "humidity_phase_deg": 180}
+    },
+
+    "ventilation_failure": {
+        "rise_per_hour": {
+            "CH4": [0.15, 0.45],
+            "CO2": [300, 900],
+            "CO":  [1.0, 4.0],
+            "H2S": [0.3, 1.5],
+            "NH3": [0.5, 2.0],
+            "O2":  [-0.45, -0.15],
+            "PM2.5": [2, 8],
+            "PM10":  [3, 12],
+            "Temperature": [0.15, 0.5],
+            "Humidity":    [0.5, 2.0]
+        }
+    },
+
+    "methane_leak": {
+        "ch4_peak": [0.8, 4.0],
+        "rise_minutes": [5, 40],
+        "secondary_gain": {"CO2": [0.05, 0.15], "CO": [0.0, 0.1]},
+        "pm_gain": [0.1, 0.4]
+    },
+
+    "combustion": {
+        "co_peak": [30, 180],
+        "rise_minutes": [5, 25],
+        "co2_peak": [800, 4000],
+        "o2_drop": [0.3, 2.0],
+        "pm_per_co": [0.3, 0.8],
+        "nox_gain": [0.2, 0.8],
+        "so2_peak": [0.2, 2.0],
+        "temperature_rise_per_hour": [0.3, 1.5],
+        "humidity_drop_per_hour": [0.5, 2.0]
+    },
+
+    "dust_event": {
+        "pm25_peak": [60, 400],
+        "pm10_ratio": [1.5, 2.5],
+        "event_duration_minutes": [5, 20],
+        "event_period_minutes": [60, 180],
+        "co_peak": [5, 40],
+        "nox_peak": [2, 15],
+        "humidity_drop": [2, 6],
+        "temperature_bump": [0.2, 1.0]
+    }
+}
