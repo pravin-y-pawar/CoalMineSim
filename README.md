@@ -7,8 +7,9 @@
 underground coal mines. It writes, minute by minute, both the true air and what
 an imperfect sensor array reported, with every faulty reading labelled.
 
-Authors: Pravin Yashwant Pawar, Nishit Narang (BITS Pilani, Pilani campus) and
-K R Anupama (BITS Pilani, K K Birla Goa campus).
+Authors: Pravin Yashwant Pawar (BITS Pilani, Pilani campus / Pune off-campus), Nishit Narang (BITS Pilani, Pilani campus / New Delhi off-campus) and
+K R Anupama (BITS Pilani, K K Birla Goa campus)
+Contributors: Shamit Khetan, Himangi Aggarwal (BITS Pilani, K K Birla Goa campus), Manoj Kakde, Anurag Singh, Saksham Sharma (BITS Pilani, Pilani campus/ / Pune off-campus)
 
 Underground coal mines run safety alarms on gas and dust sensors, and those
 sensors spike, freeze, drop out and drift. Real mine records never say which
