@@ -149,7 +149,7 @@ Code: MIT (see [LICENSE.txt](LICENSE.txt)). Generated benchmark data: CC BY 4.0.
 
 Parts of this code and documentation were written with the help of Claude
 (Anthropic), an AI assistant, under the authors' direction. The authors
-designed the simulator, reviewed and verified the code and results, and are
+designed the simulator, implemented the software, reviewed and verified the code and results, and are
 responsible for them.
 
 ## Earlier work in this repository
