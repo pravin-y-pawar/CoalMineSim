@@ -33,7 +33,7 @@ hazards cannot be scored against the truth. This repository provides:
 
 ## Quick start
 
-Python 3.10 or newer, on Linux, macOS, Windows or a 64-bit Raspberry Pi.
+Python 3.10 or newer, on Linux, Windows or a 64-bit Raspberry Pi.
 
 ```bash
 git clone https://github.com/pravin-y-pawar/CoalMineSim.git
